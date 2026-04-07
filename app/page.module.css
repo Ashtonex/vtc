@@ -1,142 +1,382 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
-
-  --text-primary: #000;
-  --text-secondary: #666;
-
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
-
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
-
 .main {
-  display: flex;
-  flex: 1;
   width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
-
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
+/* --- Hero Section --- */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 600px;
   width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
-
-.ctas a {
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.heroBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7) contrast(1.2);
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.8) 100%);
+  z-index: 2;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 0 2rem;
+  max-width: 1200px;
+}
+
+.heroTitle {
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 1.1;
+  color: var(--tc-white);
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.titleLine {
+  display: block;
+}
+
+.highlight {
+  color: var(--tc-orange);
+  /* Optional: Webkit text stroke for specific stylistic feel if desired */
+  /* -webkit-text-stroke: 2px var(--tc-orange); */
+  /* color: transparent; */
+}
+
+.heroCtas {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .heroCtas {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .heroCtas .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* --- Sermon Section --- */
+.sermonSection {
+  padding: 8rem 0;
+  background-color: var(--tc-off-black);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--tc-white);
+}
+
+.viewAllLink {
+  color: var(--tc-orange);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  transition: transform 0.3s ease;
+}
+
+.viewAllLink:hover {
+  transform: translateX(5px);
+}
+
+.sermonCard {
+  background-color: var(--tc-black);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  transition: transform 0.4s ease;
+}
+
+.sermonCard:hover {
+  transform: translateY(-10px);
+}
+
+.sermonThumbnailWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
   cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.sermonThumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.sermonThumbnailWrapper:hover .sermonThumbnail {
+  transform: scale(1.05);
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
+.playButtonOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0,0,0,0.3);
+  transition: background-color 0.3s ease;
+}
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
+.sermonThumbnailWrapper:hover .playButtonOverlay {
+  background-color: rgba(0,0,0,0.1);
+}
+
+.playButton {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--tc-orange);
+  color: var(--tc-white);
+  border: none;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 5px; /* Visual center for play icon */
+  cursor: pointer;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  box-shadow: 0 10px 20px rgba(250, 157, 50, 0.3);
+}
+
+.playButton:hover {
+  transform: scale(1.1);
+  background-color: #ffaa4a;
+}
+
+.sermonInfo {
+  padding: 2rem;
+}
+
+.sermonDate {
+  display: block;
+  color: var(--tc-orange);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.sermonTitle {
+  font-size: 1.5rem;
+  color: var(--tc-white);
+  margin-bottom: 0.5rem;
+  text-transform: none; /* Keep natural reading for sermon titles */
+}
+
+.sermonSpeaker {
+  color: #888;
+  font-size: 0.875rem;
+}
+
+/* --- Events Section --- */
+.eventsSection {
+  padding: 8rem 0;
+  background-color: var(--tc-black);
+}
+
+.eventsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.eventCard {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  background-color: var(--tc-off-black);
+}
+
+.eventImageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.eventImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.eventImageWrapper:hover .eventImage {
+  transform: scale(1.08);
+}
+
+.eventOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+}
+
+.eventDateBadge {
+  align-self: flex-start;
+  background-color: var(--tc-orange);
+  color: var(--tc-white);
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.eventCardTitle {
+  color: var(--tc-white);
+  font-size: 1.5rem;
+  text-transform: none;
+}
+
+/* --- Ministries Section --- */
+.ministriesSection {
+  padding: 8rem 0;
+  background-color: var(--tc-off-black);
+}
+
+.ministriesHeader {
+  margin-bottom: 5rem;
+  text-align: center;
+}
+
+.ministriesList {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* reduced from 6rem */
+}
+
+.ministryRow {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--tc-black);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+@media (min-width: 768px) {
+  .ministryRow {
+    flex-direction: row;
+    height: 400px;
+  }
+  
+  /* Alternate layout for even rows */
+  .ministryRow:nth-child(even) {
+    flex-direction: row-reverse;
   }
 }
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
-
-  .intro {
-    gap: 16px;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
+.ministryContent {
+  flex: 1;
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
-
-  .page {
-    --background: #000;
-    --foreground: #000;
-
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
+.ministryName {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--tc-white);
+  margin-bottom: 1rem;
 }
+
+.ministryDesc {
+  color: var(--tc-light-gray);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.ministryLink {
+  color: var(--tc-orange);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  align-self: flex-start;
+  transition: transform 0.3s ease;
+}
+
+.ministryLink:hover {
+  transform: translateX(5px);
+}
+
+.ministryImageWrapper {
+  flex: 1.2;
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+}
+
+.ministryImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.ministryRow:hover .ministryImage {
+  transform: scale(1.05);
+}
+
