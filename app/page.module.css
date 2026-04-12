@@ -49,12 +49,22 @@
 }
 
 .heroTitle {
-  font-size: clamp(3rem, 8vw, 7rem);
-  line-height: 1.1;
+  font-size: clamp(3.5rem, 9vw, 8.5rem);
+  line-height: 0.95;
   color: var(--tc-white);
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
   display: flex;
   flex-direction: column;
+  letter-spacing: -0.05em;
+  font-weight: 900;
+}
+
+.scriptLabel {
+    font-family: var(--font-script), cursive;
+    color: var(--tc-orange);
+    text-transform: none;
+    font-size: 0.8em;
+    margin: 0.5rem 0;
 }
 
 .titleLine {
@@ -89,7 +99,7 @@
 
 /* --- Sermon Section --- */
 .sermonSection {
-  padding: 8rem 0;
+  padding: 12rem 0;
   background-color: var(--tc-off-black);
 }
 
@@ -122,14 +132,17 @@
 
 .sermonCard {
   background-color: var(--tc-black);
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-  transition: transform 0.4s ease;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(255,255,255,0.05);
 }
 
 .sermonCard:hover {
-  transform: translateY(-10px);
+  transform: translateY(-15px) scale(1.02);
+  box-shadow: 0 60px 100px rgba(0,0,0,0.6);
+  border-color: rgba(255,255,255,0.1);
 }
 
 .sermonThumbnailWrapper {
@@ -218,7 +231,7 @@
 
 /* --- Events Section --- */
 .eventsSection {
-  padding: 8rem 0;
+  padding: 12rem 0;
   background-color: var(--tc-black);
 }
 
@@ -229,10 +242,12 @@
 }
 
 .eventCard {
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
   background-color: var(--tc-off-black);
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(255,255,255,0.05);
 }
 
 .eventImageWrapper {
@@ -287,7 +302,7 @@
 
 /* --- Ministries Section --- */
 .ministriesSection {
-  padding: 8rem 0;
+  padding: 12rem 0;
   background-color: var(--tc-off-black);
 }
 

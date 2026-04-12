@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import styles from './page.module.css';
+import Link from 'next/link';
 
 export default function Home() {
   return (
@@ -9,13 +10,18 @@ export default function Home() {
       {/* Hero Section */}
       <section className={styles.hero}>
         <div className={styles.heroBackground}>
-          {/* using a dark pseudo-gradient if we don't have a video yet */}
           <div className={styles.overlay}></div>
-          <img
-            src="/banner.png"
-            alt="Hero Background"
+          <video 
+            autoPlay 
+            muted 
+            loop 
+            playsInline 
             className={styles.heroImage}
-          />
+            poster="/banner.png"
+          >
+            {/* Placeholder video - replacing img with video for that TC feel */}
+            <source src="https://player.vimeo.com/external/494252666.sd.mp4?s=729737033d97a48d05febcc5ce4007f358b9e569&profile_id=164&oauth2_token_id=57447761" type="video/mp4" />
+          </video>
         </div>
 
         <div className={styles.heroContent}>
@@ -26,7 +32,8 @@ export default function Home() {
           >
             <h1 className={styles.heroTitle}>
               <span className={styles.titleLine}>Welcome To</span>
-              <span className={`${styles.titleLine} ${styles.highlight}`}>Victory Tabernacle City</span>
+              <span className={styles.scriptLabel}>Victory Tabernacle City</span>
+              <span className={`${styles.titleLine} ${styles.highlight}`}>Transformation Starts Here</span>
             </h1>
           </motion.div>
 
@@ -36,8 +43,8 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            <a href="#join" className="btn btn-primary">Join Us Online</a>
-            <a href="#give" className="btn btn-secondary">Give Now</a>
+            <Link href="/location" className="btn btn-primary">Join Us Online</Link>
+            <Link href="/give" className="btn btn-secondary">Give Now</Link>
           </motion.div>
         </div>
       </section>
@@ -53,18 +60,11 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              Latest Sermon
+              Latest <span className={styles.highlight}>Sermon</span>
             </motion.h2>
-            <motion.a
-              href="#all-sermons"
-              className={styles.viewAllLink}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
+            <Link href="/sermons" className={styles.viewAllLink}>
               View All Sermons →
-            </motion.a>
+            </Link>
           </div>
 
           <motion.div
@@ -78,7 +78,7 @@ export default function Home() {
               <iframe 
                 width="100%" 
                 height="100%" 
-                src="https://www.youtube.com/embed/M8SU-vxr9oU" 
+                src="https://www.youtube.com/embed/M8SU-vxr9oU?autoplay=0&controls=1" 
                 title="Latest Sermon - Victory Tabernacle City" 
                 frameBorder="0" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
@@ -87,9 +87,14 @@ export default function Home() {
               ></iframe>
             </div>
             <div className={styles.sermonInfo}>
-              <span className={styles.sermonDate}>Sunday, October 29</span>
-              <h3 className={styles.sermonTitle}>Walking in Victory</h3>
-              <p className={styles.sermonSpeaker}>Pastor John Doe</p>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div>
+                        <span className={styles.sermonDate}>Sunday, October 29</span>
+                        <h3 className={styles.sermonTitle}>Walking in Victory</h3>
+                        <p className={styles.sermonSpeaker}>Pastor Michael Todd</p>
+                    </div>
+                    <Link href="/sermons" className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.75rem' }}>Watch Now</Link>
+                </div>
             </div>
           </motion.div>
         </div>
@@ -106,18 +111,11 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              Upcoming Events
+              Upcoming <span className={styles.highlight}>Events</span>
             </motion.h2>
-            <motion.a
-              href="#all-events"
-              className={styles.viewAllLink}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
+            <Link href="/events" className={styles.viewAllLink}>
               View All Events →
-            </motion.a>
+            </Link>
           </div>
 
           <div className={styles.eventsGrid}>
@@ -133,6 +131,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={{ y: -10 }}
               >
                 <div className={styles.eventImageWrapper}>
                   <img src={event.image} alt={event.title} className={styles.eventImage} />
@@ -158,7 +157,7 @@ export default function Home() {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              Our Ministries
+              Our <span className={styles.highlight}>Ministries</span>
             </motion.h2>
           </div>
 
@@ -179,7 +178,7 @@ export default function Home() {
                 <div className={styles.ministryContent}>
                   <h3 className={styles.ministryName}>{ministry.name}</h3>
                   <p className={styles.ministryDesc}>{ministry.desc}</p>
-                  <a href={`#${ministry.id}`} className={styles.ministryLink}>Explore Ministry →</a>
+                  <Link href={`/ministries/${ministry.id}`} className={styles.ministryLink}>Explore Ministry →</Link>
                 </div>
                 <div className={styles.ministryImageWrapper}>
                   <img src={ministry.img} alt={ministry.name} className={styles.ministryImage} />

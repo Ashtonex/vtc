@@ -1,0 +1,91 @@
+.main {
+  min-height: 100vh;
+  background-color: #fff;
+  color: #000;
+  padding-top: var(--header-height);
+}
+
+.hero {
+  padding: 8rem 2rem;
+  text-align: center;
+  background-color: var(--tc-off-white);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.highlight {
+  color: var(--tc-orange);
+}
+
+.givingSection {
+  padding: 6rem 2rem;
+}
+
+.methodsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.methodCard {
+  padding: 3rem 2rem;
+  border: 1px solid #eee;
+  border-radius: 1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.methodCard:hover {
+  border-color: var(--tc-orange);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transform: translateY(-5px);
+}
+
+.methodIcon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--tc-orange);
+}
+
+.methodTitle {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.methodText {
+  color: #666;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.cta {
+  width: 100%;
+}
+
+.scriptBanner {
+    padding: 6rem 2rem;
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+}
+
+.scriptText {
+    font-family: var(--font-script), cursive;
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: var(--tc-orange);
+}

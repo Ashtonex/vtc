@@ -3,18 +3,20 @@
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--header-height);
+  height: calc(var(--header-height) + 20px);
   z-index: 100;
-  transition: all 0.4s ease;
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
   background-color: transparent;
   display: flex;
   align-items: center;
 }
 
 .scrolled {
-  background-color: rgba(0, 0, 0, 0.95);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  height: var(--header-height);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .container {
@@ -24,19 +26,24 @@
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
+  padding: 0 3rem;
+  transition: padding 0.5s ease;
+}
+
+.scrolled .container {
   padding: 0 2rem;
 }
 
 .logo {
-  font-weight: 800;
+  font-weight: 900;
   font-size: 1.5rem;
-  letter-spacing: -0.05em;
   color: var(--tc-white);
-  transition: color 0.3s ease;
+  transition: all 0.5s ease;
+  flex-shrink: 0;
 }
 
 .scrolled .logo {
-  color: var(--tc-orange);
+  transform: scale(0.9);
 }
 
 .desktopNav {

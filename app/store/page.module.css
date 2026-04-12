@@ -1,0 +1,152 @@
+.main {
+  min-height: 100vh;
+  background-color: #0d0d0d;
+  color: #ffffff;
+  padding-top: var(--header-height);
+}
+
+.hero {
+  padding: 6rem 2rem;
+  text-align: center;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent), url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2670&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.heroContent {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: #a0a0a0;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 2rem;
+}
+
+.storeSection {
+  padding: 4rem 2rem;
+  background-color: #0d0d0d;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.filterBar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 1rem;
+}
+
+.filterItem {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.filterItemActive {
+  color: var(--tc-orange);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.productCard {
+  position: relative;
+  background-color: #1a1a1a;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-10px);
+}
+
+.imageWrapper {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  position: relative;
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.productCard:hover .productImage {
+  transform: scale(1.05);
+}
+
+.productInfo {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.productName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.productCategory {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.productPrice {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--tc-orange);
+}
+
+.cta {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 1rem 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.cta:hover {
+  background-color: var(--tc-orange);
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -51,20 +51,20 @@ export default function Footer() {
             <div className={styles.footerLinksGroup}>
               <h4 className={styles.footerLinksTitle}>About Us</h4>
               <ul className={styles.footerLinks}>
-                <li><Link href="#about">Our Story</Link></li>
-                <li><Link href="#leadership">Leadership</Link></li>
-                <li><Link href="#beliefs">What We Believe</Link></li>
-                <li><Link href="#contact">Contact Us</Link></li>
+                <li><Link href="/about">Our Story</Link></li>
+                <li><Link href="/about#leadership">Leadership</Link></li>
+                <li><Link href="/about#beliefs">What We Believe</Link></li>
+                <li><Link href="/location">Contact Us</Link></li>
               </ul>
             </div>
 
             <div className={styles.footerLinksGroup}>
               <h4 className={styles.footerLinksTitle}>Ministries</h4>
               <ul className={styles.footerLinks}>
-                <li><Link href="#sunday-school">Sunday School</Link></li>
-                <li><Link href="#youth">Youth Ministry</Link></li>
-                <li><Link href="#choir">Choir</Link></li>
-                <li><Link href="#outreach">Outreach</Link></li>
+                <li><Link href="/ministries/sunday-school">Sunday School</Link></li>
+                <li><Link href="/ministries/youth">Youth Ministry</Link></li>
+                <li><Link href="/ministries/choir">Choir</Link></li>
+                <li><Link href="/ministries/outreach">Outreach</Link></li>
               </ul>
             </div>
 
